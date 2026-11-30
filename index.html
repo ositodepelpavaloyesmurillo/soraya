@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="azul">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Soraya IA</title>
+<style>
+  :root {
+    --bg: #080b18;
+    --bg-grad: radial-gradient(circle at 50% 0%, #18244e 0%, #080b18 68%);
+    --card: rgba(25, 33, 61, 0.72);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text: #f3f6ff;
+    --muted: #9aa6c7;
+    --bar: rgba(15, 21, 42, 0.84);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --user: linear-gradient(135deg, #4f5bff, #3742fa);
+    --userText: #ffffff;
+    --btn: #00cfff;
+    --btnText: #05131f;
+    --code-bg: #050711;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+  }
+
+  :root[data-theme="bn"] {
+    --bg: #ffffff;
+    --bg-grad: linear-gradient(180deg, #f4f5f7 0%, #ffffff 100%);
+    --card: rgba(242, 243, 245, 0.88);
+    --card-border: rgba(0, 0, 0, 0.12);
+    --text: #111111;
+    --muted: #555555;
+    --bar: rgba(255, 255, 255, 0.9);
+    --input-bg: #eef0f3;
+    --user: #111111;
+    --userText: #ffffff;
+    --btn: #111111;
+    --btnText: #ffffff;
+    --code-bg: #18181b;
+    --shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+  }
+
+  :root[data-theme="negro"] {
+    --bg: #000000;
+    --bg-grad: radial-gradient(circle at 50% 0%, #171717 0%, #000000 72%);
+    --card: rgba(22, 22, 22, 0.85);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --text: #f5f5f5;
+    --muted: #8e8e93;
+    --bar: rgba(10, 10, 10, 0.88);
+    --input-bg: rgba(255, 255, 255, 0.09);
+    --user: #2c2c2e;
+    --userText: #ffffff;
+    --btn: #ffffff;
+    --btnText: #000000;
+    --code-bg: #0a0a0a;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
+  }
+
+  :root[data-theme="blanco"] {
+    --bg: #f7f8fa;
+    --bg-grad: linear-gradient(180deg, #ffffff 0%, #f1f3f9 100%);
+    --card: rgba(255, 255, 255, 0.88);
+    --card-border: rgba(0, 0, 0, 0.09);
+    --text: #1a1a1f;
+    --muted: #686a73;
+    --bar: rgba(255, 255, 255, 0.9);
+    --input-bg: #edf0f5;
+    --user: #e2e5ed;
+    --userText: #111115;
+    --btn: #4f5bff;
+    --btnText: #ffffff;
+    --code-bg: #1e1e2e;
+    --shadow: 0 8px 26px rgba(15, 23, 42, 0.07);
+  }
+
+  :root[data-theme="amarillo"] {
+    --bg: #fff9db;
+    --bg-grad: radial-gradient(circle at 50% 0%, #ffef9e 0%, #fff9db 72%);
+    --card: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(51, 40, 0, 0.14);
+    --text: #2b2100;
+    --muted: #6e5800;
+    --bar: rgba(255, 243, 184, 0.9);
+    --input-bg: rgba(255, 255, 255, 0.85);
+    --user: #ffd21f;
+    --userText: #2b2100;
+    --btn: #2b2100;
+    --btnText: #ffd21f;
+    --code-bg: #1f1a08;
+    --shadow: 0 8px 26px rgba(102, 80, 0, 0.12);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--bar);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s, background 0.2s;
+  }
+
+  .icon-btn:active { transform: scale(0.92); }
+
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+  }
+
+  #mode-select {
+    appearance: none;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+
+  #themes {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  #themes button {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(150, 150, 150, 0.5);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  #themes button.on {
+    outline: 2px solid var(--btn);
+    outline-offset: 2px;
+    transform: scale(1.12);
+  }
+
+  #sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: none;
+  }
+
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 285px;
+    max-width: 84vw;
+    background: var(--bg);
+    border-right: 1px solid var(--card-border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateX(-105%);
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  #sidebar.open { transform: translateX(0); }
+
+  .user-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    font-size: 12.5px;
+  }
+
+  .new-chat-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--btn);
+    color: var(--btnText);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .sidebar-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 4px 4px 0;
+  }
+
+  #chat-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .chat-item.active {
+    background: var(--card);
+    border-color: var(--card-border);
+    font-weight: 600;
+  }
+
+  .chat-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .del-chat {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 2px 6px;
+    cursor: pointer;
+  }
+
+  .sidebar-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 10px;
+  }
+
+  .side-tool-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  #memory-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-card h3 { margin: 0; font-size: 17px; }
+  .modal-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .modal-card textarea {
+    width: 100%;
+    height: 110px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text);
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: none;
+    outline: none;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 14px 150px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #hero {
+    margin: auto 0;
+    padding: 20px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .orb-logo {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .orb-logo::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cff, #00d4ff);
+    filter: blur(15px);
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  #hero h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  #hero p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 350px;
+    line-height: 1.45;
+  }
+
+  .chips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .chip-card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 13px;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.15s, border-color 0.2s;
+  }
+
+  .chip-card:active { transform: scale(0.97); }
+  .chip-card strong { font-size: 13px; }
+  .chip-card span { font-size: 11.5px; color: var(--muted); }
+
+  #chat {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 90%;
+    animation: fadeIn 0.22s ease;
+  }
+
+  .msg-row.user-row { align-self: flex-end; align-items: flex-end; }
+  .msg-row.bot-row { align-self: flex-start; align-items: flex-start; width: 100%; max-width: 100%; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bot-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-left: 2px;
+  }
+
+  .msg {
+    padding: 13px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    box-shadow: var(--shadow);
+  }
+
+  .bot {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top-left-radius: 6px;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .user {
+    background: var(--user);
+    color: var(--userText);
+    border-bottom-right-radius: 6px;
+    white-space: pre-wrap;
+  }
+
+  .msg img {
+    display: block;
+    max-width: 240px;
+    max-height: 240px;
+    border-radius: 12px;
+    margin-top: 8px;
+    object-fit: cover;
+  }
+
+  .msg p { margin: 0 0 8px; }
+  .msg p:last-child { margin-bottom: 0; }
+  .msg ul, .msg ol { margin: 6px 0; padding-left: 20px; }
+  .msg li { margin-bottom: 4px; }
+  .msg code.inline-code {
+    background: rgba(127, 127, 127, 0.2);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+  }
+
+  .code-block {
+    margin: 10px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--code-bg);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+  }
+
+  .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
+
+  .copy-code-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .code-block pre {
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .msg-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 4px;
+    flex-wrap: wrap;
+  }
+
+  .act-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .act-btn:hover, .act-btn:active {
+    background: var(--input-bg);
+    color: var(--text);
+    border-color: var(--card-border);
+  }
+
+  .typing-dots {
+    display: inline-flex;
+    gap: 5px;
+    padding: 4px 2px;
+    align-items: center;
+  }
+  .typing-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--btn);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .survey {
+    background: var(--card);
+    border: 1.5px solid var(--btn);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    width: 100%;
+  }
+  .survey button {
+    margin: 8px 4px 0;
+    padding: 9px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .composer-wrap {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 72%, transparent);
+  }
+
+  .composer-box {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--bar);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--card-border);
+    border-radius: 26px;
+    padding: 8px 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #preview-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: var(--input-bg);
+    border-radius: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  #preview-bar img {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  #remove-preview {
+    margin-left: auto;
+    background: rgba(255, 70, 70, 0.2);
+    color: #ff6b6b;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+  }
+
+  form {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    width: 100%;
+  }
+
+  #text {
+    flex: 1;
+    min-width: 0;
+    max-height: 120px;
+    padding: 9px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15.5px;
+    line-height: 1.4;
+    resize: none;
+    outline: none;
+  }
+
+  #text::placeholder { color: var(--muted); }
+
+  .tool-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+
+  .tool-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tool-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .tool-btn:hover, .tool-btn:active {
+    background: var(--input-bg);
+    color: var(--text);
+  }
+
+  .tool-btn.recording {
+    color: #ff4d4f;
+    background: rgba(255, 77, 79, 0.15);
+    animation: pulseMic 1s infinite;
+  }
+
+  @keyframes pulseMic {
+    50% { transform: scale(1.1); }
+  }
+
+  #send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--btn);
+    color: var(--btnText);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 207, 255, 0.25);
+    transition: transform 0.12s;
+  }
+
+  #send-btn:active { transform: scale(0.92); }
+
+  #call {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: radial-gradient(circle at 50% 42%, #18234a 0%, #060913 78%);
+    color: white;
+    text-align: center;
+    padding: 48px 24px;
+  }
+
+  .call-top { display: flex; flex-direction: column; gap: 6px; }
+  .call-top h2 { margin: 0; letter-spacing: 1px; font-size: 22px; }
+  .call-top span { font-size: 13px; color: #9aa6c7; }
+
+  .orb-stage {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wave-ring {
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 212, 255, 0.45);
+    animation: ripple 2.4s infinite ease-out;
+    pointer-events: none;
+  }
+
+  .wave-ring:nth-child(2) { animation-delay: 0.8s; }
+  .wave-ring:nth-child(3) { animation-delay: 1.6s; }
+
+  @keyframes ripple {
+    0% { transform: scale(0.9); opacity: 0.8; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+
+  #orb {
+    position: relative;
+    z-index: 2;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cff, #00d4ff);
+    box-shadow: 0 0 55px rgba(0, 212, 255, 0.5);
+    animation: beat 1.6s infinite ease-in-out;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  #orb.listening {
+    background: linear-gradient(135deg, #00e676, #00d4ff);
+    box-shadow: 0 0 60px rgba(0, 230, 118, 0.55);
+  }
+
+  #orb.thinking {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    box-shadow: 0 0 60px rgba(168, 85, 247, 0.55);
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
+
+  #state { font-size: 18px; color: #e2e8f0; min-height: 28px; max-width: 300px; }
+
+  #hang {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    background: #e53935;
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 8px 24px rgba(229, 57, 53, 0.45);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <div id="sidebar-backdrop"></div>
+  <aside id="sidebar">
+    <div class="user-chip" id="google-account-box">
+      <span id="google-user-status">Cuenta: Modo directo</span>
+      <button type="button" class="act-btn" id="google-auth-btn">Google</button>
+    </div>
+    <button type="button" class="new-chat-btn" id="new-chat-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+      Nuevo chat
+    </button>
+    <div class="sidebar-label">Conversaciones recientes</div>
+    <div id="chat-list"></div>
+    <div class="sidebar-tools">
+      <button type="button" class="side-tool-btn" id="install-app-btn">📲 Instalar como App</button>
+      <button type="button" class="side-tool-btn" id="memory-btn">🧠 Memoria e instrucciones</button>
+      <button type="button" class="side-tool-btn" id="export-btn">📥 Exportar chat (.txt)</button>
+      <button type="button" class="side-tool-btn" id="set-key-btn">🔑 Configurar clave API</button>
+    </div>
+  </aside>
+
+  <div id="memory-modal">
+    <div class="modal-card">
+      <h3>🧠 Memoria de Soraya</h3>
+      <p>Escribe datos sobre ti o reglas fijas para que Soraya las recuerde en todas tus conversaciones.</p>
+      <textarea id="memory-text" placeholder="Escribe tus instrucciones aquí..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="act-btn" id="close-memory">Cancelar</button>
+        <button type="button" class="new-chat-btn" id="save-memory" style="width:auto; padding:8px 16px;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-left">
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Historial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="brand-pill">
+        <span>Soraya</span>
+        <select id="mode-select" title="Personalidad de Soraya">
+          <option value="normal">✨ Normal</option>
+          <option value="directo">⚡ Directo</option>
+          <option value="profesor">🎓 Profesor</option>
+          <option value="creativo">🎨 Creativo</option>
+        </select>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="themes"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <div class="orb-logo">
+        <svg width="82" height="82" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8b5cff"/>
+              <stop offset="1" stop-color="#00d4ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="url(#g)"/>
+          <ellipse cx="40" cy="25" rx="26" ry="13" fill="#fff" opacity=".22"/>
+          <path d="M66 33C58 22 34 24 34 39C34 54 66 46 66 62C66 77 42 79 32 68" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <path d="M76 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+        </svg>
+      </div>
+      <h1>¡Hola! Soy Soraya</h1>
+      <p>Tu asistente inteligente. Elige un modo arriba, envíame fotos o documentos, o toca el teléfono para conversar por voz.</p>
+      <div class="chips-grid">
+        <button type="button" class="chip-card" data-prompt="Explícame un tema complejo de forma sencilla y con ejemplos.">
+          <strong>💡 Explicar algo</strong>
+          <span>Conceptos claros paso a paso</span>
+        </button>
+        <button type="button" class="chip-card" data-prompt="Ayúdame a escribir un mensaje o texto profesional y bien redactado.">
+          <strong>✍️ Redactar texto</strong>
+          <span>Correos, ensayos o ideas</span>
+        </button>
+        <button type="button" class="chip-card" data-prompt="Dame un ejemplo de código limpio y explícame cómo funciona.">
+          <strong>💻 Programar</strong>
+          <span>HTML, CSS, JS y más</span>
+        </button>
+        <button type="button" class="chip-card" data-prompt="Organiza un plan de estudio o lista de tareas para hoy.">
+          <strong>📅 Planificar</strong>
+          <span>Metas y productividad</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="chat"></div>
+  </main>
+
+  <div class="composer-wrap">
+    <div class="composer-box">
+      <div id="preview-bar">
+        <img id="preview-img" src="" alt="Vista previa">
+        <span id="preview-label">Imagen lista para analizar</span>
+        <button type="button" id="remove-preview" aria-label="Quitar">✕</button>
+      </div>
+
+      <form id="form">
+        <textarea id="text" rows="1" placeholder="Pregunta lo que quieras a Soraya..." autocomplete="off"></textarea>
+        <button type="submit" id="send-btn" aria-label="Enviar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+
+      <div class="tool-row">
+        <div class="tool-group">
+          <button type="button" class="tool-btn" id="camera" title="Subir o tomar foto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <input id="file" type="file" accept="image/*" hidden>
+
+          <button type="button" class="tool-btn" id="doc-btn" title="Adjuntar archivo de texto o código">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <input id="doc-file" type="file" accept=".txt,.md,.js,.html,.css,.json,.csv,.py" hidden>
+
+          <button type="button" class="tool-btn" id="mic-btn" title="Dictar por voz">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          </button>
+        </div>
+
+        <div class="tool-group">
+          <button type="button" class="tool-btn" id="call-btn" title="Llamada de voz en vivo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="call">
+    <div class="call-top">
+      <h2>Soraya IA</h2>
+      <span>Llamada de voz en vivo</span>
+    </div>
+    <div class="orb-stage">
+      <div class="wave-ring"></div>
+      <div class="wave-ring"></div>
+      <div class="wave-ring"></div>
+      <div id="orb"></div>
+    </div>
+    <div id="state">Conectando...</div>
+    <button type="button" id="hang" aria-label="Colgar">✖</button>
+  </div>
+
+<script>
+/* --- OPCIÓN DE CUENTA DE GOOGLE (SIN BLOQUEAR EL ACCESO DIRECTO) --- */
+const GOOGLE_AUTH_CONFIG = {
+  clientId: ""
+};
+
+const googleUserStatus = document.getElementById("google-user-status");
+const googleAuthBtn = document.getElementById("google-auth-btn");
+
+function refreshGoogleAccountUI() {
+  const acc = JSON.parse(localStorage.getItem("soraya_google_user") || "null");
+  if (acc && acc.name) {
+    googleUserStatus.textContent = `Google: ${acc.name}`;
+    googleAuthBtn.textContent = "Salir";
+  } else {
+    googleUserStatus.textContent = "Cuenta: Modo directo";
+    googleAuthBtn.textContent = "Google";
+  }
+}
+
+googleAuthBtn.onclick = () => {
+  const acc = JSON.parse(localStorage.getItem("soraya_google_user") || "null");
+  if (acc) {
+    localStorage.removeItem("soraya_google_user");
+    refreshGoogleAccountUI();
+    return;
+  }
+
+  const isSecure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (!isSecure) {
+    alert("El acceso con Google requiere HTTPS o localhost.");
+    return;
+  }
+
+  if (!GOOGLE_AUTH_CONFIG.clientId) {
+    alert("Aún no has configurado tu Client ID de Google. Puedes seguir usando Soraya en modo directo sin problema.");
+    return;
+  }
+
+  localStorage.setItem("soraya_google_user", JSON.stringify({ name: "Cuenta conectada" }));
+  refreshGoogleAccountUI();
+};
+
+refreshGoogleAccountUI();
+
+/* --- CONFIGURACIÓN AUTOMÁTICA DE PWA (ÍCONO Y MANIFEST INTEGRADOS) --- */
+(function setupPWA() {
+  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+    <rect width="512" height="512" rx="115" fill="url(#g)"/>
+    <path d="M338 168C297 112 174 122 174 199C174 276 338 235 338 317C338 394 215 404 164 348" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+    <path d="M389 72l15 41 41 15-41 15-15 41-15-41-41-15 41-15z" fill="#fff"/>
+  </svg>`;
+  const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+
+  const linkIcon = document.createElement("link");
+  linkIcon.rel = "apple-touch-icon";
+  linkIcon.href = iconUrl;
+  document.head.appendChild(linkIcon);
+
+  const manifest = {
+    name: "Soraya IA",
+    short_name: "Soraya IA",
+    start_url: location.href,
+    display: "standalone",
+    background_color: "#080b18",
+    theme_color: "#080b18",
+    icons: [
+      { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+      { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  const linkManifest = document.createElement("link");
+  linkManifest.rel = "manifest";
+  linkManifest.href = URL.createObjectURL(blob);
+  document.head.appendChild(linkManifest);
+})();
+
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+document.getElementById("install-app-btn").onclick = async () => {
+  closeSidebar();
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+  } else {
+    addMessage("Para instalar Soraya IA en tu teléfono:\n1. Abre este enlace en Chrome.\n2. Toca los 3 puntos (⋮) arriba a la derecha.\n3. Selecciona **Instalar aplicación** o **Agregar a la pantalla principal**.", "bot");
+  }
+};
+
+/* --- VARIABLES PRINCIPALES --- */
+const form = document.getElementById("form");
+const input = document.getElementById("text");
+const sendBtn = document.getElementById("send-btn");
+const chat = document.getElementById("chat");
+const hero = document.getElementById("hero");
+const camera = document.getElementById("camera");
+const file = document.getElementById("file");
+const docBtn = document.getElementById("doc-btn");
+const docFile = document.getElementById("doc-file");
+const micBtn = document.getElementById("mic-btn");
+const callBtn = document.getElementById("call-btn");
+const modeSelect = document.getElementById("mode-select");
+const previewBar = document.getElementById("preview-bar");
+const previewImg = document.getElementById("preview-img");
+const previewLabel = document.getElementById("preview-label");
+const removePreview = document.getElementById("remove-preview");
+
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MAX = 45;
+const WAIT = 9 * 60 * 60 * 1000;
+
+let image = null;
+let attachedText = "";
+let abortController = null;
+let speakNext = false;
+
+function normalizeName(str) {
+  return (str || "").replace(/\bSORAYA\b/gi, "Soraya");
+}
+
+/* --- PERSONALIDADES DE SORAYA --- */
+const NAME_RULE = ' Tu nombre siempre se escribe "Soraya" (solo la primera letra en mayúscula y las demás en minúsculas; nunca lo escribas todo en mayúsculas).';
+const MODES = {
+  normal: "Eres Soraya, una asistente inteligente, amable y clara. Responde en español usando formato limpio." + NAME_RULE,
+  directo: "Eres Soraya. Responde en español de forma ultra directa, breve y al grano, sin rodeos." + NAME_RULE,
+  profesor: "Eres Soraya en modo profesora. Explica paso a paso con ejemplos claros y fáciles de entender en español." + NAME_RULE,
+  creativo: "Eres Soraya en modo creativo. Responde en español con ideas originales, estilo expresivo e inspirador." + NAME_RULE
+};
+modeSelect.value = localStorage.getItem("soraya_mode") || "normal";
+modeSelect.onchange = () => localStorage.setItem("soraya_mode", modeSelect.value);
+
+/* --- GESTIÓN DE TEMAS --- */
+const themes = [
+  ["azul", "Azul", "linear-gradient(135deg,#080b18 50%,#00cfff 50%)"],
+  ["bn", "Blanco y negro", "linear-gradient(135deg,#fff 50%,#000 50%)"],
+  ["negro", "Negro", "#000"],
+  ["blanco", "Blanco", "#fff"],
+  ["amarillo", "Amarillo", "#ffd21f"]
+];
+const picker = document.getElementById("themes");
+
+function setTheme(name) {
+  document.documentElement.dataset.theme = name;
+  localStorage.setItem("theme", name);
+  for (const b of picker.children) b.classList.toggle("on", b.dataset.name === name);
+}
+
+for (const [name, label, color] of themes) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.name = name;
+  b.title = label;
+  b.setAttribute("aria-label", label);
+  b.style.background = color;
+  b.onclick = () => setTheme(name);
+  picker.appendChild(b);
+}
+setTheme(localStorage.getItem("theme") || "azul");
+
+/* --- GESTIÓN DE HISTORIAL DE CONVERSACIONES --- */
+let sessions = JSON.parse(localStorage.getItem("soraya_sessions") || "[]");
+let currentId = localStorage.getItem("soraya_current") || null;
+
+function saveSessions() {
+  localStorage.setItem("soraya_sessions", JSON.stringify(sessions));
+  if (currentId) localStorage.setItem("soraya_current", currentId);
+}
+
+function getCurrentSession() {
+  let s = sessions.find(x => x.id === currentId);
+  if (!s) {
+    s = { id: String(Date.now()), title: "Nuevo chat", history: [], messages: [] };
+    sessions.unshift(s);
+    currentId = s.id;
+    saveSessions();
+  }
+  return s;
+}
+
+function renderSidebar() {
+  const list = document.getElementById("chat-list");
+  list.innerHTML = "";
+  for (const s of sessions) {
+    const item = document.createElement("div");
+    item.className = "chat-item" + (s.id === currentId ? " active" : "");
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = s.title || "Conversación";
+    titleSpan.onclick = () => {
+      currentId = s.id;
+      saveSessions();
+      loadSession(s);
+      closeSidebar();
+    };
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "del-chat";
+    del.textContent = "🗑";
+    del.onclick = (e) => {
+      e.stopPropagation();
+      sessions = sessions.filter(x => x.id !== s.id);
+      if (currentId === s.id) currentId = sessions[0]?.id || null;
+      saveSessions();
+      loadSession(getCurrentSession());
+      renderSidebar();
+    };
+    item.append(titleSpan, del);
+    list.appendChild(item);
+  }
+}
+
+function loadSession(s) {
+  chat.innerHTML = "";
+  if (!s.messages || s.messages.length === 0) {
+    hero.style.display = "flex";
+  } else {
+    hero.style.display = "none";
+    for (const m of s.messages) {
+      renderBubble(m.text, m.type, m.img, false);
+    }
+  }
+  renderSidebar();
+}
+
+const sidebar = document.getElementById("sidebar");
+const backdrop = document.getElementById("sidebar-backdrop");
+function openSidebar() { sidebar.classList.add("open"); backdrop.style.display = "block"; renderSidebar(); }
+function closeSidebar() { sidebar.classList.remove("open"); backdrop.style.display = "none"; }
+
+document.getElementById("menu-btn").onclick = openSidebar;
+backdrop.onclick = closeSidebar;
+document.getElementById("new-chat-btn").onclick = () => {
+  const s = { id: String(Date.now()), title: "Nuevo chat", history: [], messages: [] };
+  sessions.unshift(s);
+  currentId = s.id;
+  saveSessions();
+  loadSession(s);
+  closeSidebar();
+};
+
+document.getElementById("set-key-btn").onclick = () => {
+  closeSidebar();
+  const k = prompt("Pega aquí tu clave API de Gemini:", localStorage.getItem("geminiKey") || "");
+  if (k && k.trim()) {
+    localStorage.setItem("geminiKey", k.trim());
+    addMessage("Clave guardada ✅", "bot");
+  }
+};
+
+/* --- MEMORIA FIJA Y EXPORTACIÓN DE CHATS --- */
+const memoryModal = document.getElementById("memory-modal");
+const memoryText = document.getElementById("memory-text");
+
+document.getElementById("memory-btn").onclick = () => {
+  closeSidebar();
+  memoryText.value = localStorage.getItem("soraya_memory") || "";
+  memoryModal.style.display = "flex";
+};
+document.getElementById("close-memory").onclick = () => memoryModal.style.display = "none";
+document.getElementById("save-memory").onclick = () => {
+  localStorage.setItem("soraya_memory", memoryText.value.trim());
+  memoryModal.style.display = "none";
+  addMessage("Memoria actualizada 🧠✅", "bot");
+};
+
+document.getElementById("export-btn").onclick = () => {
+  closeSidebar();
+  const s = getCurrentSession();
+  if (!s.messages.length) return addMessage("No hay mensajes para exportar todavía.", "bot");
+  const lines = s.messages.map(m => `${m.type === "user" ? "TÚ" : "Soraya IA"}:\n${m.text}\n`).join("\n---\n\n");
+  const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${(s.title || "chat-soraya").replace(/[^a-z0-9]/gi, "_")}.txt`;
+  a.click();
+};
+
+/* --- FORMATO ENRIQUECIDO --- */
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function formatBotText(raw) {
+  const codeBlocks = [];
+  let text = raw.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push({ lang: lang || "código", code });
+    return `@@CODE_${idx}@@`;
+  });
+
+  text = escapeHtml(text);
+  text = text.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+  text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  text = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+  const lines = text.split("\n");
+  let html = "";
+  let inList = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^@@CODE_(\d+)@@$/.test(trimmed)) {
+      if (inList) { html += "</ul>"; inList = false; }
+      const idx = Number(trimmed.match(/\d+/)[0]);
+      const blk = codeBlocks[idx];
+      html += `<div class="code-block"><div class="code-header"><span>${escapeHtml(blk.lang)}</span><button type="button" class="copy-code-btn" data-code="${encodeURIComponent(blk.code)}">Copiar código</button></div><pre><code>${escapeHtml(blk.code)}</code></pre></div>`;
+    } else if (/^[-*•]\s+/.test(trimmed)) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${trimmed.replace(/^[-*•]\s+/, "")}</li>`;
+    } else {
+      if (inList) { html += "</ul>"; inList = false; }
+      if (trimmed) html += `<p>${line}</p>`;
+    }
+  }
+  if (inList) html += "</ul>";
+  return html || escapeHtml(raw);
+}
+
+/* --- RENDERIZADO DE MENSAJES --- */
+function renderBubble(text, type, imgSrc = null, scroll = true) {
+  hero.style.display = "none";
+  const row = document.createElement("div");
+  row.className = "msg-row " + (type === "user" ? "user-row" : "bot-row");
+
+  if (type === "bot") {
+    const head = document.createElement("div");
+    head.className = "bot-header";
+    head.innerHTML = `<span style="color:var(--btn)">✦</span> Soraya IA`;
+    row.appendChild(head);
+  }
+
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+
+  if (type === "bot") {
+    const cleanText = normalizeName(text);
+    div.innerHTML = formatBotText(cleanText);
+    div.dataset.raw = cleanText;
+  } else {
+    div.textContent = text;
+  }
+
+  if (imgSrc) {
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    div.appendChild(img);
+  }
+
+  row.appendChild(div);
+
+  if (type === "bot" && text !== "Pensando...") {
+    attachBotActions(row, div);
+  }
+
+  chat.appendChild(row);
+  if (scroll) row.scrollIntoView({ behavior: "smooth", block: "end" });
+  return div;
+}
+
+function attachBotActions(row, bubble) {
+  const existing = row.querySelector(".msg-actions");
+  if (existing) existing.remove();
+
+  const bar = document.createElement("div");
+  bar.className = "msg-actions";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "act-btn";
+  copyBtn.textContent = "📋 Copiar";
+  copyBtn.onclick = () => {
+    navigator.clipboard?.writeText(bubble.dataset.raw || bubble.textContent);
+    copyBtn.textContent = "✅ Copiado";
+    setTimeout(() => copyBtn.textContent = "📋 Copiar", 1500);
+  };
+
+  const speakBtn = document.createElement("button");
+  speakBtn.type = "button";
+  speakBtn.className = "act-btn";
+  speakBtn.textContent = "🔊 Escuchar";
+  speakBtn.onclick = () => {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(normalizeName(bubble.dataset.raw || bubble.textContent).replace(/[*#_`]/g, ""));
+    u.lang = "es-CO";
+    speechSynthesis.speak(u);
+  };
+
+  const regenBtn = document.createElement("button");
+  regenBtn.type = "button";
+  regenBtn.className = "act-btn";
+  regenBtn.textContent = "↻ Regenerar";
+  regenBtn.onclick = () => {
+    const s = getCurrentSession();
+    const lastUser = [...s.messages].reverse().find(m => m.type === "user");
+    if (lastUser) {
+      input.value = lastUser.text;
+      form.requestSubmit();
+    }
+  };
+
+  bar.append(copyBtn, speakBtn, regenBtn);
+  row.appendChild(bar);
+}
+
+chat.addEventListener("click", (e) => {
+  if (e.target.classList.contains("copy-code-btn")) {
+    const code = decodeURIComponent(e.target.dataset.code || "");
+    navigator.clipboard?.writeText(code);
+    e.target.textContent = "¡Copiado!";
+    setTimeout(() => e.target.textContent = "Copiar código", 1500);
+  }
+});
+
+function addMessage(text, type, imgSrc = null) {
+  const s = getCurrentSession();
+  const finalTxt = type === "bot" ? normalizeName(text) : text;
+  s.messages.push({ text: finalTxt, type, img: imgSrc });
+  if (type === "user" && s.title === "Nuevo chat" && text) {
+    s.title = text.slice(0, 32);
+  }
+  saveSessions();
+  renderSidebar();
+  return renderBubble(finalTxt, type, imgSrc, true);
+}
+
+/* --- SUGERENCIAS INICIALES Y TEXTAREA --- */
+document.querySelectorAll(".chip-card").forEach(btn => {
+  btn.onclick = () => {
+    input.value = btn.dataset.prompt;
+    form.requestSubmit();
+  };
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 120) + "px";
+});
+
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    form.requestSubmit();
+  }
+});
+
+/* --- CONTROL DE IMÁGENES Y ARCHIVOS --- */
+function getCounter() {
+  const c = JSON.parse(localStorage.getItem("images") || '{"n":0,"time":0}');
+  if (c.n > 0 && Date.now() - c.time >= WAIT) return { n: 0, time: 0 };
+  return c;
+}
+
+function limitReached() {
+  const c = getCounter();
+  if (c.n < MAX) return false;
+  const min = Math.ceil((c.time + WAIT - Date.now()) / 60000);
+  addMessage("Llegaste a " + MAX + " imágenes. Espera " + Math.floor(min / 60) + " h " + (min % 60) + " min ⏳", "bot");
+  return true;
+}
+
+function countImage() {
+  const c = getCounter();
+  c.n++;
+  if (c.n === 1 || c.n === MAX) c.time = Date.now();
+  localStorage.setItem("images", JSON.stringify(c));
+}
+
+function clearAttachment() {
+  image = null;
+  attachedText = "";
+  previewBar.style.display = "none";
+  previewImg.style.display = "block";
+}
+
+removePreview.onclick = clearAttachment;
+
+camera.onclick = () => { if (!limitReached()) file.click(); };
+
+file.onchange = async () => {
+  const chosen = file.files[0];
+  file.value = "";
+  if (!chosen) return;
+  try {
+    const bitmap = await createImageBitmap(chosen);
+    const scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    image = canvas.toDataURL("image/jpeg", 0.8);
+    previewImg.src = image;
+    previewImg.style.display = "block";
+    previewLabel.textContent = "Imagen lista para analizar";
+    previewBar.style.display = "flex";
+  } catch (e) {
+    addMessage("No pude abrir esa imagen.", "bot");
+  }
+};
+
+docBtn.onclick = () => docFile.click();
+docFile.onchange = async () => {
+  const f = docFile.files[0];
+  docFile.value = "";
+  if (!f) return;
+  const content = await f.text();
+  attachedText = `\n\n[Archivo adjunto: ${f.name}]\n${content.slice(0, 12000)}`;
+  previewImg.style.display = "none";
+  previewLabel.textContent = "📄 " + f.name;
+  previewBar.style.display = "flex";
+};
+
+/* --- DICTADO POR VOZ --- */
+micBtn.onclick = () => {
+  if (!Recognition) return addMessage("Tu navegador no soporta dictado por voz.", "bot");
+  const rec = new Recognition();
+  rec.lang = "es-CO";
+  micBtn.classList.add("recording");
+  rec.onresult = (e) => {
+    input.value = (input.value + " " + e.results[0][0].transcript).trim();
+    input.dispatchEvent(new Event("input"));
+  };
+  rec.onend = () => micBtn.classList.remove("recording");
+  rec.onerror = () => micBtn.classList.remove("recording");
+  rec.start();
+};
+
+/* --- ENVÍO A GEMINI --- */
+function setGeneratingState(generating) {
+  if (generating) {
+    sendBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
+    sendBtn.title = "Detener respuesta";
+  } else {
+    sendBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>`;
+    sendBtn.title = "Enviar";
+  }
+}
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  if (abortController) {
+    abortController.abort();
+    abortController = null;
+    setGeneratingState(false);
+    return;
+  }
+
+  const text = input.value.trim();
+  if (!text && !image && !attachedText) return;
+
+  if (text.toLowerCase().startsWith("clave ")) {
+    localStorage.setItem("geminiKey", text.slice(6).trim());
+    input.value = "";
+    input.style.height = "auto";
+    addMessage("Clave guardada ✅", "bot");
+    return;
+  }
+
+  const key = localStorage.getItem("geminiKey");
+  if (!key) {
+    addMessage("Falta la clave. Escribe: clave, un espacio y tu clave.", "bot");
+    return;
+  }
+  if (image && limitReached()) return;
+
+  const sentImg = image;
+  const extraDoc = attachedText;
+  const fullPrompt = (text || (sentImg ? "Describe esta imagen." : "Analiza este archivo.")) + extraDoc;
+  const parts = [{ text: fullPrompt }];
+
+  addMessage(text || (sentImg ? "📷 Imagen enviada" : "📄 Archivo enviado"), "user", sentImg);
+
+  if (sentImg) {
+    parts.push({ inlineData: { mimeType: "image/jpeg", data: sentImg.split(",")[1] } });
+  }
+
+  input.value = "";
+  input.style.height = "auto";
+  clearAttachment();
+
+  const session = getCurrentSession();
+  const turn = { role: "user", parts: parts };
+  const waiting = renderBubble("Pensando...", "bot");
+  waiting.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+
+  const savedMemory = localStorage.getItem("soraya_memory");
+  const sysPrompt = MODES[modeSelect.value] + (savedMemory ? `\n\nInformación y preferencias guardadas del usuario:\n${savedMemory}` : "");
+
+  abortController = new AbortController();
+  setGeneratingState(true);
+
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+      method: "POST",
+      signal: abortController.signal,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysPrompt }] },
+        contents: [...session.history.slice(-8), turn]
+      })
+    });
+    const data = await r.json();
+    const rawAnswer = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("");
+    const answer = normalizeName(rawAnswer);
+
+    if (answer) {
+      waiting.innerHTML = formatBotText(answer);
+      waiting.dataset.raw = answer;
+      attachBotActions(waiting.parentElement, waiting);
+      session.history.push(turn, { role: "model", parts: [{ text: answer }] });
+      session.messages.push({ text: answer, type: "bot", img: null });
+      saveSessions();
+      if (sentImg) countImage();
+      checkSurvey();
+    } else {
+      const errMsg = "Error: " + (data.error?.message || "sin respuesta");
+      waiting.textContent = errMsg;
+      session.messages.push({ text: errMsg, type: "bot", img: null });
+      saveSessions();
+    }
+  } catch (e) {
+    const msg = e.name === "AbortError" ? "Respuesta detenida." : "No pude conectarme: " + e.message;
+    waiting.textContent = msg;
+  } finally {
+    abortController = null;
+    setGeneratingState(false);
+    waiting.parentElement.scrollIntoView({ behavior: "smooth", block: "end" });
+  }
+});
+
+/* --- ENCUESTA SEMANAL POR WHATSAPP --- */
+let answers = 0;
+
+function surveyButton(card, label, action) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = label;
+  b.onclick = action;
+  card.appendChild(b);
+}
+
+function showSurvey() {
+  const card = document.createElement("div");
+  card.className = "survey";
+  card.textContent = "¿Cómo te está funcionando Soraya?\n";
+  chat.appendChild(card);
+
+  const wait = () => localStorage.setItem("surveyDate", Date.now());
+
+  const choose = (opinion) => {
+    wait();
+    card.textContent = "¡Gracias! ¿Quieres enviar tu opinión por WhatsApp?\n";
+    surveyButton(card, "Enviar", () => {
+      const comment = prompt("¿Quieres agregar un comentario? (opcional)") || "";
+      const message = "Opinión sobre Soraya: " + opinion + (comment ? ". " + comment : "");
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+      card.textContent = "¡Gracias por tu opinión! 💙";
+    });
+    surveyButton(card, "No, gracias", () => card.remove());
+    card.scrollIntoView({ behavior: "smooth" });
+  };
+
+  surveyButton(card, "👍 Bien", () => choose("Funciona bien 👍"));
+  surveyButton(card, "👎 Mal", () => choose("Funciona mal 👎"));
+  surveyButton(card, "Después", () => { wait(); card.remove(); });
+  card.scrollIntoView({ behavior: "smooth" });
+}
+
+function checkSurvey() {
+  answers++;
+  const last = Number(localStorage.getItem("surveyDate") || 0);
+  if (answers === 3 && Date.now() - last > 7 * 24 * 60 * 60 * 1000) {
+    setTimeout(showSurvey, 1000);
+  }
+}
+
+/* --- LLAMADA POR VOZ EN VIVO --- */
+const screenCall = document.getElementById("call");
+const state = document.getElementById("state");
+const orb = document.getElementById("orb");
+
+let inCall = false;
+let waitingAnswer = false;
+let listener = null;
+let silences = 0;
+let turnId = 0;
+
+function say(text, then) {
+  speechSynthesis.cancel();
+  const id = ++turnId;
+  const clean = normalizeName(text).replace(/[*#_`]|\p{Extended_Pictographic}/gu, "");
+  const sentences = (clean.match(/[^.!?\n]+[.!?]*/g) || []).filter(s => s.trim());
+  let i = 0;
+  orb.className = "";
+  const next = () => {
+    if (!inCall || id !== turnId) return;
+    if (i >= sentences.length) return then();
+    const voice = new SpeechSynthesisUtterance(sentences[i++]);
+    voice.lang = "es-CO";
+    voice.onend = next;
+    voice.onerror = next;
+    window.currentVoice = voice;
+    speechSynthesis.speak(voice);
+  };
+  state.textContent = "Soraya está hablando... (toca el círculo para interrumpir)";
+  next();
+}
+
+function listen() {
+  if (!inCall) return;
+  let heard = false;
+  listener = new Recognition();
+  listener.lang = "es-CO";
+  orb.className = "listening";
+  listener.onresult = (e) => {
+    heard = true;
+    silences = 0;
+    waitingAnswer = true;
+    orb.className = "thinking";
+    state.textContent = "Pensando... 💭";
+    input.value = e.results[0][0].transcript;
+    form.requestSubmit();
+  };
+  listener.onerror = (e) => {
+    if (e.error === "not-allowed") {
+      hangUp();
+      addMessage("Debes permitir el micrófono para llamar.", "bot");
+    }
+  };
+  listener.onend = () => {
+    if (heard || !inCall) return;
+    silences++;
+    if (silences >= 4) {
+      hangUp();
+      addMessage("Terminé la llamada porque no te escuché.", "bot");
+    } else {
+      setTimeout(listen, 500);
+    }
+  };
+  state.textContent = "Te escucho... 🎙️";
+  try { listener.start(); } catch (e) { setTimeout(listen, 500); }
+}
+
+function hangUp() {
+  inCall = false;
+  waitingAnswer = false;
+  orb.className = "";
+  speechSynthesis.cancel();
+  if (listener) listener.abort();
+  screenCall.style.display = "none";
+}
+
+callBtn.onclick = () => {
+  if (!Recognition) return addMessage("Para llamar usa Chrome.", "bot");
+  if (!localStorage.getItem("geminiKey")) return addMessage("Falta la clave.", "bot");
+  inCall = true;
+  silences = 0;
+  speakNext = false;
+  screenCall.style.display = "flex";
+  say("Hola, te escucho.", listen);
+};
+
+document.getElementById("hang").onclick = hangUp;
+orb.onclick = () => {
+  if (state.textContent.startsWith("Soraya")) {
+    turnId++;
+    speechSynthesis.cancel();
+    listen();
+  }
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden && inCall) hangUp(); });
+
+new MutationObserver((changes) => {
+  for (const change of changes) {
+    const bubble = change.target;
+    if (waitingAnswer && bubble.classList && bubble.classList.contains("bot")) {
+      const txt = bubble.dataset.raw || bubble.textContent;
+      if (!txt || bubble.querySelector(".typing-dots")) continue;
+      waitingAnswer = false;
+      const failed = /^(Error|No pude)/.test(txt);
+      say(failed ? "Hubo un problema. Intenta de nuevo." : txt, listen);
+    }
+  }
+}).observe(chat, { childList: true, subtree: true });
+
+loadSession(getCurrentSession());
+</script>
+</body>
+</html>
